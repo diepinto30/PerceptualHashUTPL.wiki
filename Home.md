@@ -21,30 +21,24 @@ Existen varios algoritmos, uno de los hashes más simples representa un promedio
 
 En las imágenes las frecuencias altas dan más detalles, mientras que las bajas frecuencias muestran la estructura osea dan poco detalle. Las imágenes grandes y bien detalladas tienen frecuencias muy altas. Una imagen pequeña casi no tiene detalles por lo cual tiene frecuencias bajas. Teniendo claro esto vamos por un ejemplo:
 
-#### Ejemplo:
+#### Ejemplo "[1]":
 ##### Paso 1 Reducir el tamaño
 Es la forma más rápida de eliminar las altas frecuencias.
 En este caso se reduce a 8x8 para tener 64 pixeles en total. No es necesario mantener la relación de aspecto solo hay que dejarla a esa resolución. De esta manera el hash coincidirá con cualquier variación de la imagen sin importar escala o relación de aspecto.
 
-
-
-- Paso 2 Reducir el color
+##### Paso 2 Reducir el color
 La pequeña imagen de 8x8 se convierte a escala de grises para cambiar el hash de 64 pixeles ((RGB) 64 rojo, 64 verde, 64 azul) a 64 colores en total.
 
-
-
-- Paso 3 Promedio de los colores
+#####  Paso 3 Promedio de los colores
 Calcule el valor medio de los 64 colores
 
-- Paso 4 Calcule los bits
+##### Paso 4 Calcule los bits
 Cada bit se establece en función de si el valor del color está por encima o por debajo de la media
 
-- Paso 5 Construye el hash
+##### Paso 5 Construye el hash
 Establezca los 64 bits en un entero de 64 bits. El orden no importa siempre que lleve una secuencia.
-(En mi caso los ordene de izquierda a derecha, de arriba abajo)
-
-
-
+(En mi caso los ordene de izquierda a derecha, de arriba abajo) (estos bit con realizados alazar, y están ordenados en conjuntos de 8 bits)
+ 
 Hash = 00011000 00111100 01011010 01111110 11100111 10000001 00000000 00111100
 
 El hash no cambiara si la imagen se escala o la relación de aspecto cambia. Aumentar o disminuir el brillo o el contraste hasta alterar los colores no cambia demasiado el valor.
@@ -52,10 +46,6 @@ El hash no cambiara si la imagen se escala o la relación de aspecto cambia. Aum
 Para comparar dos imágenes se construye el hash de cada una y se cuenta el número de posiciones de bits que son diferentes, Esto es llamado “Distancia de Hamming” (https://es.wikipedia.org/wiki/Distancia_de_Hamming) Una distancia de cero indica que es probable que sea una imagen muy similar o una variante de la misma. 5 significa que algunas cosas pueden ser diferentes pero quizá sean similares. Pero una distancia de 10 o más quiere decir una imagen probablemente diferente.
 
 Vamos a compararla con la misma imagen, modificada muy caseramente y para fines prácticos con Paint (evidentemente se puede hacer con mejor software):
-
-
-
-
 
 Hash: 0001000000110110010110100111111010001011100000010001000000111100
 
@@ -65,7 +55,12 @@ Editada Hash= 00010000 00110110 01011010 01111110 10001011 10000001 00010000 001
 
 Distancia de Hamming = 8
 
-
 El promedio de hash es fácil y rápido, pero puede generar falsos errores si se realiza una corrección de gama o se aplica un histograma de color a la imagen. Esto es porque los colores se mueven a lo largo de una escala no lineal alterando donde se encuentra el promedio y haciendo que cambien los bits que se encuentran encima o por debajo de la media.
 
 Existe un algoritmo más robusto en comparación con este que utiliza la idea de una Transformada de Coseno Discreta (DCT) para reducir las frecuencias.
+
+# Bibliografía
+
+_#### [1]  Team, U. (2018). Hash de Imagen Perceptual (PIH) - Underc0de - Hacking y seguridad informática. [online] Underc0de.org. Available at: https://underc0de.org/foro/criptografia-253/hash-de-imagen-perceptual-(pih)/_
+
+_#### PARRAO HERNANDEZ, R. (2011). AUTENTICACION DE IMAGENES USANDO IMAGE HASHING. Retrieved from https://repositoriodigital.ipn.mx/handle/123456789/8135_
