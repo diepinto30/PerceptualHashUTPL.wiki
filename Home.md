@@ -63,4 +63,4 @@ Existe un algoritmo más robusto en comparación con este que utiliza la idea de
 
 _#### [1]  Team, U. (2018). Hash de Imagen Perceptual (PIH) - Underc0de - Hacking y seguridad informática. [online] Underc0de.org. Available at: https://underc0de.org/foro/criptografia-253/hash-de-imagen-perceptual-(pih)/_
 
-_#### PARRAO HERNANDEZ, R. (2011). AUTENTICACION DE IMAGENES USANDO IMAGE HASHING. Retrieved from https://repositoriodigital.ipn.mx/handle/123456789/8135_
+_#### [2] PARRAO HERNANDEZ, R. (2011). AUTENTICACION DE IMAGENES USANDO IMAGE HASHING. Retrieved from https://repositoriodigital.ipn.mx/handle/123456789/8135_
