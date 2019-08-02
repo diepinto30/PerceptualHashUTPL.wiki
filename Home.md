@@ -1,4 +1,4 @@
-# Perceptual Hash UTPL
+# Perceptual Hash UTPL 
 ### Implantación del algoritmo hash para agrupa y encontrar imágenes similares
 #### **¿Qué es el algoritmo de perceptual hash?**
 
